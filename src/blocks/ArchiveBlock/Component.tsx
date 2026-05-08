@@ -31,15 +31,15 @@ export const ArchiveBlock: React.FC<
       collection: 'products',
       depth: 1,
       limit,
-      ...(flattenedCategories && flattenedCategories.length > 0
-        ? {
-            where: {
-              categories: {
-                in: flattenedCategories,
-              },
-            },
-          }
-        : {}),
+      // ...(flattenedCategories && flattenedCategories.length > 0
+      //   ? {
+      //       where: {
+      //         categories: {
+      //           in: flattenedCategories,
+      //         },
+      //       },
+      //     }
+      //   : {}),
     })
 
     posts = fetchedProducts.docs
