@@ -45,7 +45,9 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   turbopack: {
-    root: path.resolve(dirname),
+    // Worktree is nested inside NeeloAndAmra/.claude/worktrees/<id>.
+    // Point root to NeeloAndAmra so Turbopack finds node_modules there.
+    root: path.resolve(dirname, '..', '..', '..'),
   },
 }
 

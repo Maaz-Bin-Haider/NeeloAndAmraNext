@@ -10,18 +10,6 @@
 @custom-variant xl (@media (width >= theme(--breakpoint-xl)));
 @custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
 
-@layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: unset;
-    font-size: unset;
-  }
-}
-
 @plugin "@tailwindcss/typography";
 
 @source inline("lg:col-span-4");
@@ -37,194 +25,196 @@
 @source inline("border-warning");
 @source inline("bg-warning/30");
 
+/* ─── Breakpoints & Font Variables ─────────────────────────── */
 @theme {
-  --breakpoint-sm: 40rem;
-  --breakpoint-md: 48rem;
-  --breakpoint-lg: 64rem;
-  --breakpoint-xl: 80rem;
+  --breakpoint-sm:  40rem;
+  --breakpoint-md:  48rem;
+  --breakpoint-lg:  64rem;
+  --breakpoint-xl:  80rem;
   --breakpoint-2xl: 86rem;
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+
+  --font-sans:    var(--font-inter);
+  --font-display: var(--font-tempting);
+  --font-mono:    var(--font-geist-mono);
 }
 
+/* ─── Brand Design Tokens ───────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --brand-page:        #FDFAF5;
+  --brand-beige:       #F4EEE4;
+  --brand-surface:     #EDE6D9;
+  --brand-card:        #FFFFFF;
+
+  /* Text */
+  --brand-ink:         #1C1812;
+  --brand-secondary:   #6B6050;
+  --brand-muted:       #9A8E7E;
+  --brand-on-dark:     #FDFAF5;
+
+  /* Gold accent */
+  --brand-gold:        #BFA06A;
+  --brand-gold-deep:   #A5885A;
+  --brand-gold-soft:   #E8D9BF;
+
+  /* Borders */
+  --brand-border:      #E4DAC9;
+  --brand-border-md:   #CCBFA8;
+  --brand-border-dk:   #1C1812;
+
+  /* Interactive */
+  --brand-btn:         #1C1812;
+  --brand-btn-hover:   #3A3020;
+  --brand-sale:        #B5302A;
+  --brand-success:     #3A7D44;
+
+  /* Announcement bar */
+  --brand-ann-bg:      #1C1812;
+  --brand-ann-text:    #FDFAF5;
+
+  /* ── Tailwind semantic token mappings ── */
+  --background:              #FDFAF5;
+  --foreground:              #1C1812;
+  --card:                    #FFFFFF;
+  --card-foreground:         #1C1812;
+  --popover:                 #FFFFFF;
+  --popover-foreground:      #1C1812;
+  --primary:                 #1C1812;
+  --primary-foreground:      #FDFAF5;
+  --secondary:               #F4EEE4;
+  --secondary-foreground:    #1C1812;
+  --muted:                   #EDE6D9;
+  --muted-foreground:        #9A8E7E;
+  --accent:                  #BFA06A;
+  --accent-foreground:       #FFFFFF;
+  --destructive:             #B5302A;
+  --destructive-foreground:  #FFFFFF;
+  --border:                  #E4DAC9;
+  --input:                   #E4DAC9;
+  --ring:                    #BFA06A;
+  --radius:                  0rem;
+  --success:                 #3A7D44;
+  --warning:                 #B5302A;
+  --error:                   #B5302A;
+}
+
+/* ─── Tailwind Color Token Map ──────────────────────────────── */
+@theme inline {
+  --color-background:            var(--background);
+  --color-foreground:            var(--foreground);
+  --color-card:                  var(--card);
+  --color-card-foreground:       var(--card-foreground);
+  --color-popover:               var(--popover);
+  --color-popover-foreground:    var(--popover-foreground);
+  --color-primary:               var(--primary);
+  --color-primary-foreground:    var(--primary-foreground);
+  --color-secondary:             var(--secondary);
+  --color-secondary-foreground:  var(--secondary-foreground);
+  --color-muted:                 var(--muted);
+  --color-muted-foreground:      var(--muted-foreground);
+  --color-accent:                var(--accent);
+  --color-accent-foreground:     var(--accent-foreground);
+  --color-destructive:           var(--destructive);
+  --color-destructive-foreground:var(--destructive-foreground);
+  --color-border:                var(--border);
+  --color-input:                 var(--input);
+  --color-ring:                  var(--ring);
+  --color-success:               var(--success);
+  --color-warning:               var(--warning);
+  --color-error:                 var(--error);
+
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+
+  /* Brand-specific utility tokens */
+  --color-brand-page:       var(--brand-page);
+  --color-brand-beige:      var(--brand-beige);
+  --color-brand-surface:    var(--brand-surface);
+  --color-brand-gold:       var(--brand-gold);
+  --color-brand-gold-deep:  var(--brand-gold-deep);
+  --color-brand-gold-soft:  var(--brand-gold-soft);
+  --color-brand-ink:        var(--brand-ink);
+  --color-brand-secondary:  var(--brand-secondary);
+  --color-brand-muted:      var(--brand-muted);
+  --color-brand-border:     var(--brand-border);
+  --color-brand-border-md:  var(--brand-border-md);
+  --color-brand-btn:        var(--brand-btn);
+  --color-brand-sale:       var(--brand-sale);
+  --color-brand-ann-bg:     var(--brand-ann-bg);
+  --color-brand-ann-text:   var(--brand-ann-text);
+  --color-brand-on-dark:    var(--brand-on-dark);
+  --color-brand-success:    var(--brand-success);
+}
+
+/* ─── Container ─────────────────────────────────────────────── */
 @layer utilities {
   .container {
     width: 100%;
     margin-inline: auto;
     padding-inline: 1rem;
-  }
-
-  @variant sm {
-    .container {
-      max-width: var(--breakpoint-sm);
-    }
+    max-width: 1440px;
   }
 
   @variant md {
-    .container {
-      max-width: var(--breakpoint-md);
-      padding-inline: 2rem;
-    }
+    .container { padding-inline: 1.5rem; }
   }
 
   @variant lg {
-    .container {
-      max-width: var(--breakpoint-lg);
-    }
-  }
-
-  @variant xl {
-    .container {
-      max-width: var(--breakpoint-xl);
-    }
-  }
-
-  @variant 2xl {
-    .container {
-      max-width: var(--breakpoint-2xl);
-    }
+    .container { padding-inline: 2.5rem; }
   }
 }
 
-:root {
-  --background: oklch(100% 0 0deg);
-  --foreground: oklch(14.5% 0 0deg);
-  --card: oklch(96.5% 0.005 265deg);
-  --card-foreground: oklch(14.5% 0 0deg);
-  --popover: oklch(100% 0 0deg);
-  --popover-foreground: oklch(14.5% 0 0deg);
-  --primary: oklch(20.5% 0 0deg);
-  --primary-foreground: oklch(98.5% 0 0deg);
-  --secondary: oklch(97% 0 0deg);
-  --secondary-foreground: oklch(20.5% 0 0deg);
-  --muted: oklch(97% 0 0deg);
-  --muted-foreground: oklch(55.6% 0 0deg);
-  --accent: oklch(97% 0 0deg);
-  --accent-foreground: oklch(20.5% 0 0deg);
-  --destructive: oklch(57.7% 0.245 27.325deg);
-  --destructive-foreground: oklch(57.7% 0.245 27.325deg);
-  --border: oklch(92.2% 0 0deg);
-  --input: oklch(92.2% 0 0deg);
-  --ring: oklch(70.8% 0 0deg);
-  --chart-1: oklch(64.6% 0.222 41.116deg);
-  --chart-2: oklch(60% 0.118 184.704deg);
-  --chart-3: oklch(39.8% 0.07 227.392deg);
-  --chart-4: oklch(82.8% 0.189 84.429deg);
-  --chart-5: oklch(76.9% 0.188 70.08deg);
-  --radius: 0.625rem;
-  --sidebar: oklch(98.5% 0 0deg);
-  --sidebar-foreground: oklch(14.5% 0 0deg);
-  --sidebar-primary: oklch(20.5% 0 0deg);
-  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
-  --sidebar-accent: oklch(97% 0 0deg);
-  --sidebar-accent-foreground: oklch(20.5% 0 0deg);
-  --sidebar-border: oklch(92.2% 0 0deg);
-  --sidebar-ring: oklch(70.8% 0 0deg);
-  --success: oklch(78% 0.08 200deg);
-  --warning: oklch(89% 0.1 75deg);
-  --error: oklch(75% 0.15 25deg);
-}
-
-[data-theme='dark'] {
-  --background: oklch(14.5% 0 0deg);
-  --foreground: oklch(98.5% 0 0deg);
-  --card: oklch(17% 0 0deg);
-  --card-foreground: oklch(98.5% 0 0deg);
-  --popover: oklch(14.5% 0 0deg);
-  --popover-foreground: oklch(98.5% 0 0deg);
-  --primary: oklch(98.5% 0 0deg);
-  --primary-foreground: oklch(20.5% 0 0deg);
-  --secondary: oklch(26.9% 0 0deg);
-  --secondary-foreground: oklch(98.5% 0 0deg);
-  --muted: oklch(26.9% 0 0deg);
-  --muted-foreground: oklch(70.8% 0 0deg);
-  --accent: oklch(26.9% 0 0deg);
-  --accent-foreground: oklch(98.5% 0 0deg);
-  --destructive: oklch(39.6% 0.141 25.723deg);
-  --destructive-foreground: oklch(63.7% 0.237 25.331deg);
-  --border: oklch(26.9% 0 0deg);
-  --input: oklch(26.9% 0 0deg);
-  --ring: oklch(43.9% 0 0deg);
-  --chart-1: oklch(48.8% 0.243 264.376deg);
-  --chart-2: oklch(69.6% 0.17 162.48deg);
-  --chart-3: oklch(76.9% 0.188 70.08deg);
-  --chart-4: oklch(62.7% 0.265 303.9deg);
-  --chart-5: oklch(64.5% 0.246 16.439deg);
-  --sidebar: oklch(20.5% 0 0deg);
-  --sidebar-foreground: oklch(98.5% 0 0deg);
-  --sidebar-primary: oklch(48.8% 0.243 264.376deg);
-  --sidebar-primary-foreground: oklch(98.5% 0 0deg);
-  --sidebar-accent: oklch(26.9% 0 0deg);
-  --sidebar-accent-foreground: oklch(98.5% 0 0deg);
-  --sidebar-border: oklch(26.9% 0 0deg);
-  --sidebar-ring: oklch(43.9% 0 0deg);
-  --success: oklch(28% 0.1 200deg);
-  --warning: oklch(35% 0.08 70deg);
-  --error: oklch(45% 0.1 25deg);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
-}
-
+/* ─── Base Styles ───────────────────────────────────────────── */
 @layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: unset;
+    font-size: unset;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+    background-color: var(--brand-page);
+    color: var(--brand-ink);
+    font-family: var(--font-inter), 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-html {
-  opacity: 0;
-}
-
+/* Flash of unstyled content prevention */
+html { opacity: 0; }
 html[data-theme='dark'],
-html[data-theme='light'] {
-  opacity: initial;
+html[data-theme='light'] { opacity: initial; }
+
+/* ─── Focus Styles ──────────────────────────────────────────── */
+a, input, button {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-page;
 }
 
-a,
-input,
-button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50 dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-neutral-900;
+/* ─── Typography helpers ────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-tempting), Georgia, serif;
+  line-height: 1.5;
+}
+
+/* ─── Marquee animation ─────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;        /* never let a flex parent squeeze the track */
+  width: max-content;    /* exactly 2× one set's natural width */
+  animation: marquee 120s linear infinite;
+  will-change: transform;
 }

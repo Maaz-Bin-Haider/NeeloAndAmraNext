@@ -1,66 +1,96 @@
 'use client'
-import { CMSLink } from '@/components/Link'
+
+import './index.css'
+import Link from 'next/link'
+import React, { useEffect, useRef, useState, Suspense } from 'react'
+import { usePathname } from 'next/navigation'
+import { Search, User, ShoppingBag } from 'lucide-react'
+import { cn } from '@/utilities/cn'
+import { LogoIcon } from '@/components/icons/logo'
 import { Cart } from '@/components/Cart'
 import { OpenCartButton } from '@/components/Cart/OpenCart'
-import Link from 'next/link'
-import React, { Suspense } from 'react'
-
 import { MobileMenu } from './MobileMenu'
 import type { Header } from 'src/payload-types'
 
-import { LogoIcon } from '@/components/icons/logo'
-import { usePathname } from 'next/navigation'
-import { cn } from '@/utilities/cn'
+type Props = { header: Header }
 
-type Props = {
-  header: Header
-}
+const NAV_LINKS = [
+  { label: 'New Arrivals', href: '/shop?sort=newest' },
+  { label: 'Women', href: '/shop?category=women' },
+  { label: 'Men', href: '/shop?category=men' },
+  { label: 'Kids', href: '/shop?category=kids' },
+  { label: 'Sale', href: '/shop?sale=true', sale: true },
+]
 
 export function HeaderClient({ header }: Props) {
-  const menu = header.navItems || []
+  const menu = header?.navItems || []
   const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <div className="relative z-20 border-b">
-      <nav className="flex items-center md:items-end justify-between container pt-2">
-        <div className="block flex-none md:hidden">
-          <Suspense fallback={null}>
-            <MobileMenu menu={menu} />
-          </Suspense>
-        </div>
-        <div className="flex w-full items-end justify-between">
-          <div className="flex w-full items-end gap-6 md:w-1/3">
-            <Link className="flex w-full items-center justify-center pt-4 pb-4 md:w-auto" href="/">
-              <LogoIcon className="w-6 h-auto" />
-            </Link>
-            {menu.length ? (
-              <ul className="hidden gap-4 text-sm md:flex md:items-center">
-                {menu.map((item) => (
-                  <li key={item.id}>
-                    <CMSLink
-                      {...item.link}
-                      size={'clear'}
-                      className={cn('relative navLink', {
-                        active:
-                          item.link.url && item.link.url !== '/'
-                            ? pathname.includes(item.link.url)
-                            : false,
-                      })}
-                      appearance="nav"
-                    />
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+    <header
+      className={cn(
+        'sticky top-0 z-50 w-full transition-shadow duration-200',
+        scrolled ? 'shadow-[0_1px_0_0_var(--brand-border)]' : '',
+      )}
+      style={{ backgroundColor: 'var(--brand-card)' }}
+    >
+      <div className="container">
+        <div className="flex items-center justify-between h-[56px] md:h-[64px]">
+
+          {/* — Mobile: Hamburger left — */}
+          <div className="flex items-center md:hidden">
+            <Suspense fallback={null}>
+              <MobileMenu menu={menu} />
+            </Suspense>
           </div>
 
-          <div className="flex justify-end md:w-1/3 gap-4">
+          {/* — Desktop: Logo left; Mobile: Logo centered — */}
+          <Link
+            href="/"
+            className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 md:left-auto flex items-center"
+            aria-label="Neelo & Amra — Home"
+          >
+            <LogoIcon className="w-[110px] md:w-[130px]" />
+          </Link>
+
+          {/* — Desktop: Nav links centered — */}
+          <nav className="hidden md:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn('nav-link', {
+                  'nav-link--sale': link.sale,
+                  'nav-link--active': pathname === link.href,
+                })}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* — Icons: right — */}
+          <div className="flex items-center gap-1">
+            <Link href="/search" aria-label="Search" className="header-icon-btn hidden md:flex">
+              <Search size={18} strokeWidth={1.5} />
+            </Link>
+            <Link href="/login" aria-label="Account" className="header-icon-btn hidden md:flex">
+              <User size={18} strokeWidth={1.5} />
+            </Link>
             <Suspense fallback={<OpenCartButton />}>
               <Cart />
             </Suspense>
           </div>
+
         </div>
-      </nav>
-    </div>
+      </div>
+    </header>
   )
 }

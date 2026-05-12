@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\SWISS TECH\\\\Desktop\\\\NeeloAndAmraWebsite\\\\NeeloAndAmra\\\\.claude\\\\worktrees\\\\vigorous-hofstadter-f579b8\" -Force | Select-Object Name, @{Name=\"Type\";Expression={if \\($_.PSIsContainer\\) {\"Folder\"} else {\"File\"}}} | Format-Table -AutoSize)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\SWISS TECH\\\\Desktop\\\\NeeloAndAmraWebsite\\\\NeeloAndAmra\\\\.claude\\\\worktrees\\\\vigorous-hofstadter-f579b8\\\\.claude\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where npm *)",
+      "Bash(where npx *)",
+      "Bash(where node *)",
+      "Bash(Select-String \"node_modules\")",
+      "Bash(cmd /c mklink /J \"C:\\\\Users\\\\SWISS TECH\\\\Desktop\\\\NeeloAndAmraWebsite\\\\NeeloAndAmra\\\\.claude\\\\worktrees\\\\vigorous-hofstadter-f579b8\\\\node_modules\" \"C:\\\\Users\\\\SWISS TECH\\\\Desktop\\\\NeeloAndAmraWebsite\\\\NeeloAndAmra\\\\node_modules\")"
+    ]
+  }
+}

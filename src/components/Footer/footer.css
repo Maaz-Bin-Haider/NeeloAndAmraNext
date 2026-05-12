@@ -1,0 +1,28 @@
+.footer-subscribe-btn {
+  background-color: var(--brand-btn);
+  color: var(--brand-on-dark);
+  border-radius: 6px;
+  transition: background-color 200ms ease;
+}
+.footer-subscribe-btn:hover {
+  background-color: var(--brand-btn-hover);
+}
+
+.footer-social-link {
+  color: var(--brand-ink);
+  opacity: 1;
+  transition: opacity 150ms ease;
+  text-decoration: none;
+}
+.footer-social-link:hover {
+  opacity: 0.5;
+}
+
+.footer-link {
+  color: var(--brand-secondary);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.footer-link:hover {
+  color: var(--brand-ink);
+}
